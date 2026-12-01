@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Urn Size Calculator &amp; Memorial Epitaph Generator | PawTribute</title>
+  <meta name="description" content="Free pet urn capacity calculator (cubic inches &amp; liters) for dogs, cats, and small pets, plus a gentle pet epitaph and tribute generator." />
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --card: #ffffff;
+      --text: #2c3531;
+      --muted: #626e68;
+      --accent: #52796f;
+      --accent-dark: #354f52;
+      --border: #e2ddd5;
+      --soft-bg: #f1ede6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px;
+    }
+    .nav-wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--accent-dark); }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2rem;
+      color: var(--accent-dark);
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 26px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .card h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.4rem;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+    .card-sub {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.6rem; }
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--text);
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .btn-outline {
+      background: transparent;
+      color: var(--accent-dark);
+      border: 1px solid var(--accent);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      margin-top: 8px;
+    }
+    .btn-outline:hover {
+      background: var(--soft-bg);
+    }
+    .result-box {
+      margin-top: 22px;
+      background: var(--soft-bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 18px 20px;
+    }
+    .result-main {
+      font-size: 1.35rem;
+      font-weight: bold;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+    .result-meta {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .epitaph-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .epitaph-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .article h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--accent-dark);
+      margin: 22px 0 8px;
+      font-size: 1.2rem;
+    }
+    .article p, .article li {
+      color: #3d4742;
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+    .article ul { padding-left: 20px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: var(--soft-bg); color: var(--accent-dark); }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-links a {
+      color: var(--accent-dark);
+      margin: 0 10px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .modal-content {
+      background: #fff;
+      max-width: 600px;
+      width: 100%;
+      border-radius: 10px;
+      padding: 24px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+    .close-btn {
+      float: right;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#" class="brand">PawTribute Tools</a>
+    <nav class="nav-links">
+      <a href="#urn-calculator">Urn Size Calculator</a>
+      <a href="#epitaph-generator">Epitaph Generator</a>
+      <a href="#guide">Sizing Guide &amp; FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <h1>Pet Urn Size Calculator &amp; Memorial Epitaph Generator</h1>
+    <p>Gentle, practical tools to help you choose the right memorial urn capacity and find meaningful words to honor your beloved companion.</p>
+  </section>
+
+  <section class="card" id="urn-calculator">
+    <h2>1. Pet Urn Size &amp; Capacity Calculator</h2>
+    <p class="card-sub">Estimate the exact interior volume needed based on your pet's healthy weight before passing.</p>
+
+    <div class="grid-2">
+      <div>
+        <label for="petWeight">Pet Weight</label>
+        <input type="number" id="petWeight" value="35" min="0.5" max="300" step="0.5" oninput="calculateUrn()" />
+      </div>
+      <div>
+        <label for="weightUnit">Weight Unit</label>
+        <select id="weightUnit" onchange="calculateUrn()">
+          <option value="lbs" selected>Pounds (lbs)</option>
+          <option value="kg">Kilograms (kg)</option>
+        </select>
+      </div>
+      <div>
+        <label for="urnPurpose">Memorial Arrangement</label>
+        <select id="urnPurpose" onchange="calculateUrn()">
+          <option value="1.0" selected>Standard Individual Urn (All Ashes)</option>
+          <option value="1.2">Extra Room for Collar, Tag, or Fur Lock (+20%)</option>
+          <option value="0.5">Keepsake / Sharing Urn (Half Portion)</option>
+        </select>
+      </div>
+      <div>
+        <label for="petType">Companion Type</label>
+        <select id="petType" onchange="calculateUrn()">
+          <option value="Dog" selected>Dog</option>
+          <option value="Cat">Cat</option>
+          <option value="Small Pet">Rabbit / Bird / Small Pet</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="result-box" id="urnResult">
+      <div class="result-main" id="cubicOutput">Recommended Minimum Capacity: 35 Cubic Inches (0.57 Liters)</div>
+      <div class="result-meta" id="sizeCategory">Category: Medium Pet Urn (Typical range: 35 – 60 cu. in.) • Look for an urn labeled at least 40 cu. in. for comfortable fit.</div>
+    </div>
+  </section>
+
+  <section class="card" id="epitaph-generator">
+    <h2>2. Pet Headstone Epitaph &amp; Urn Engraving Generator</h2>
+    <p class="card-sub">Create custom inscription ideas tailored for urn plaques, garden stones, and memorial cards.</p>
+
+    <div class="grid-2">
+      <div>
+        <label for="petName">Pet's Name</label>
+        <input type="text" id="petName" placeholder="e.g., Bella" value="Bella" />
+      </div>
+      <div>
+        <label for="years">Years (Optional)</label>
+        <input type="text" id="years" placeholder="e.g., 2013 – 2026" value="2013 – 2026" />
+      </div>
+      <div>
+        <label for="trait">Cherished Trait</label>
+        <select id="trait">
+          <option value="loyal">Loyal &amp; Faithful Friend</option>
+          <option value="gentle">Gentle &amp; Sweet Soul</option>
+          <option value="playful">Joyful &amp; Playful Spirit</option>
+          <option value="sunshine">Brought Sunshine Every Day</option>
+        </select>
+      </div>
+      <div>
+        <label for="lengthType">Format / Engraving Length</label>
+        <select id="lengthType">
+          <option value="short">Short Plaque Engraving (Under 60 characters)</option>
+          <option value="medium">Garden Stone Inscription (1–2 Sentences)</option>
+          <option value="card">Memorial Card / Tribute Note</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn" onclick="generateEpitaphs()">Generate Inscription Ideas</button>
+    <div id="epitaphResults"></div>
+  </section>
+
+  <article class="card article" id="guide">
+    <h2>Complete Guide to Choosing a Pet Urn Size</h2>
+    <p>When ordering a memorial urn online, listings almost always measure interior space in <strong>cubic inches (cu. in.)</strong> rather than exterior height or width. Selecting the right volume ensures your pet's cremains—often sealed inside a protective inner bag—fit smoothly without force.</p>
+
+    <h3>The 1-Pound-to-1-Cubic-Inch Rule Explained</h3>
+    <p>Veterinary crematoriums across North America and Europe follow a simple baseline rule: <strong>one pound of healthy body weight equals roughly one cubic inch of ash volume</strong>. For example, a 45-pound Golden Retriever mix requires an urn with at least 45 cubic inches of interior capacity.</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Pet Weight</th>
+          <th>Minimum Urn Volume</th>
+          <th>Common Urn Size Label</th>
+          <th>Typical Examples</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Up to 15 lbs (7 kg)</td>
+          <td>15 – 20 cu. in.</td>
+          <td>Extra Small / Cat Urn</td>
+          <td>Cats, Chihuahuas, Rabbits</td>
+        </tr>
+        <tr>
+          <td>16 – 40 lbs (7 – 18 kg)</td>
+          <td>25 – 45 cu. in.</td>
+          <td>Small to Medium Urn</td>
+          <td>Beagles, Corgis, French Bulldogs</td>
+        </tr>
+        <tr>
+          <td>41 – 85 lbs (19 – 38 kg)</td>
+          <td>50 – 95 cu. in.</td>
+          <td>Large Urn</td>
+          <td>Labradors, Boxers, Border Collies</td>
+        </tr>
+        <tr>
+          <td>86+ lbs (39+ kg)</td>
+          <td>100 – 150+ cu. in.</td>
+          <td>Extra Large Urn</td>
+          <td>German Shepherds, Great Danes</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3 Practical Tips Before Buying a Memorial Urn</h3>
+    <ul>
+      <li><strong>Always round up by 10% to 15%:</strong> Bone density varies by breed and age, and plastic inner bags take up slightly more room than loose ashes.</li>
+      <li><strong>Account for keepsakes:</strong> If you plan to place a collar, ID tag, or favorite small toy inside the urn alongside the ashes, add at least 10 to 15 extra cubic inches.</li>
+      <li><strong>Check engraving character limits:</strong> Small wooden or brass urns typically allow 2 to 3 lines of text with 20–30 characters per line.</li>
+    </ul>
+
+    <h3>Frequently Asked Questions (FAQ)</h3>
+    <p><strong>What if my pet lost weight due to illness before passing?</strong><br />
+    Use your pet's normal, healthy adult weight rather than their final weight, because ash volume is determined primarily by skeletal bone mass rather than body fat or muscle.</p>
+
+    <p><strong>Can two pets share a companion urn?</strong><br />
+    Yes. Simply add both pets' healthy weights together and choose a double or companion urn that meets or exceeds the combined cubic-inch total.</p>
+  </article>
+</main>
+
+<footer>
+  <p>&copy; 2026 PawTribute Tools. Free Pet Memorial Planning Resources.</p>
+  <div class="footer-links" style="margin-top:8px;">
+    <a onclick="openModal('about')">About Us</a>
+    <a onclick="openModal('privacy')">Privacy Policy</a>
+    <a onclick="openModal('disclaimer')">Disclaimer</a>
+    <a onclick="openModal('contact')">Contact</a>
+  </div>
+</footer>
+
+<div class="modal" id="infoModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-content">
+    <span class="close-btn" onclick="document.getElementById('infoModal').style.display='none'">&times;</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+  function calculateUrn() {
+    const weight = parseFloat(document.getElementById('petWeight').value) || 0;
+    const unit = document.getElementById('weightUnit').value;
+    const multiplier = parseFloat(document.getElementById('urnPurpose').value);
+
+    const weightInLbs = unit === 'kg' ? weight * 2.20462 : weight;
+    const minCubicInches = Math.max(1, Math.ceil(weightInLbs * multiplier));
+    const recommendedSafe = Math.ceil(minCubicInches * 1.15);
+    const liters = (minCubicInches * 0.0163871).toFixed(2);
+
+    let category = "Extra Small / Keepsake Urn";
+    if (minCubicInches > 100) category = "Extra Large Pet Urn";
+    else if (minCubicInches > 50) category = "Large Pet Urn";
+    else if (minCubicInches > 20) category = "Medium Pet Urn";
+
+    document.getElementById('cubicOutput').textContent =
+      `Recommended Minimum Capacity: ${minCubicInches} Cubic Inches (${liters} Liters)`;
+    document.getElementById('sizeCategory').textContent =
+      `Category: ${category} • For a comfortable fit with the inner bag, look for an urn around ${recommendedSafe} cu. in.`;
+  }
+
+  function generateEpitaphs() {
+    const name = (document.getElementById('petName').value || 'Sweet Friend').trim();
+    const years = document.getElementById('years').value.trim();
+    const trait = document.getElementById('trait').value;
+    const lengthType = document.getElementById('lengthType').value;
+    const yearLine = years ? ` (${years})` : '';
+
+    const traitMap = {
+      loyal: { short: "Forever Faithful", mid: "A loyal companion who never left our side.", long: "Through every season, your loyalty and quiet devotion made our house a true home." },
+      gentle: { short: "Gentle Soul, Deeply Loved", mid: "So gentle, so sweet, and forever in our hearts.", long: "Your gentle spirit brought calm and comfort to every single day we shared together." },
+      playful: { short: "Pure Joy, Forever Missed", mid: "Thank you for every happy tail wag and joyful memory.", long: "You filled our days with laughter, boundless energy, and unconditional love." },
+      sunshine: { short: "Our Sunshine Always", mid: "You brought warmth and light into every room you entered.", long: "Even across the Rainbow Bridge, the warmth and sunshine you gave us will never fade." }
+    };
+
+    let options = [];
+    if (lengthType === 'short') {
+      options = [
+        `${name}${yearLine} — ${traitMap[trait].short}`,
+        `In Loving Memory of ${name} • Forever in Our Hearts`,
+        `${name}: Loved Beyond Words, Missed Beyond Measure`
+      ];
+    } else if (lengthType === 'medium') {
+      options = [
+        `In loving memory of ${name}${yearLine}. ${traitMap[trait].mid}`,
+        `${name}${yearLine} — You left paw prints on our hearts forever.`,
+        `Sleep peacefully, sweet ${name}. Until we meet again at the Rainbow Bridge.`
+      ];
+    } else {
+      options = [
+        `In Loving Memory of ${name}${yearLine}. ${traitMap[trait].long} Thank you for being the best friend anyone could ever ask for.`,
+        `Goodbye is not forever, dear ${name}. ${traitMap[trait].mid} Your memory will live on in every quiet moment and warm sunshine.`
+      ];
+    }
+
+    const container = document.getElementById('epitaphResults');
+    container.innerHTML = options.map((text) => `
+      <div class="epitaph-item">
+        <div class="epitaph-text">"${text}"</div>
+        <button class="btn btn-outline" onclick="copyText(this, '${text.replace(/'/g, "\\'")}')">Copy Inscription</button>
+      </div>
+    `).join('');
+  }
+
+  function copyText(btn, text) {
+    navigator.clipboard.writeText(text);
+    const orig = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = orig, 1500);
+  }
+
+  function openModal(type) {
+    const content = {
+      about: "<h3>About PawTribute Tools</h3><p>PawTribute provides free, accessible planning calculators and memorial writing tools to support pet owners during difficult moments of loss.</p>",
+      privacy: "<h3>Privacy Policy</h3><p>All calculations and text generation run locally in your browser. We do not collect or store personal pet data. Third-party advertising partners such as Google AdSense may use cookies to serve relevant ads.</p>",
+      disclaimer: "<h3>Disclaimer</h3><p>Urn volume recommendations are standard industry estimates (1 lb = 1 cu. in.). Always verify exact interior dimensions with your chosen memorial provider.</p>",
+      contact: "<h3>Contact Us</h3><p>For suggestions or general inquiries, please reach out to: support@pawtribute-tools.example.com</p>"
+    };
+    document.getElementById('modalBody').innerHTML = content[type];
+    document.getElementById('infoModal').style.display = 'flex';
+  }
+
+  calculateUrn();
+  generateEpitaphs();
+</script>
+</body>
+</html>
