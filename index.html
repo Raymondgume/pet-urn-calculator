@@ -18,10 +18,17 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
+      margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
+      background-image:
+        linear-gradient(rgba(238, 242, 246, 0.78), rgba(238, 242, 246, 0.86)),
+        url('pexels-glenn-deblaere-2157946351-35199856.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
     }
     header {
       background: var(--card);
